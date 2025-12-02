@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impulse Design - Creative Web & Digital Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* 3D Background Animation */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1b2a 100%);
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .cube {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 2px solid;
+            animation: float 15s infinite ease-in-out;
+            transform-style: preserve-3d;
+            opacity: 0.6;
+        }
+
+        .cube-1 {
+            top: 10%;
+            left: 5%;
+            border-color: #00ff88;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+
+        .cube-2 {
+            top: 60%;
+            left: 80%;
+            border-color: #ff006e;
+            animation-delay: 3s;
+            animation-duration: 25s;
+        }
+
+        .cube-3 {
+            top: 40%;
+            left: 15%;
+            border-color: #00d4ff;
+            animation-delay: 6s;
+            animation-duration: 22s;
+        }
+
+        .cube-4 {
+            top: 20%;
+            left: 70%;
+            border-color: #ffb700;
+            animation-delay: 9s;
+            animation-duration: 28s;
+        }
+
+        .cube-5 {
+            top: 70%;
+            left: 30%;
+            border-color: #ff006e;
+            animation-delay: 12s;
+            animation-duration: 24s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotateX(0deg) rotateY(0deg);
+            }
+            25% {
+                transform: translate(50px, -50px) rotateX(45deg) rotateY(45deg);
+            }
+            50% {
+                transform: translate(0, -100px) rotateX(90deg) rotateY(90deg);
+            }
+            75% {
+                transform: translate(-50px, -50px) rotateX(45deg) rotateY(-45deg);
+            }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: particle-float 8s infinite linear;
+        }
+
+        @keyframes particle-float {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(100px);
+            }
+        }
+
+        .particle-1 { background: #00ff88; left: 20%; animation-delay: 0s; }
+        .particle-2 { background: #ff006e; left: 40%; animation-delay: 2s; }
+        .particle-3 { background: #00d4ff; left: 60%; animation-delay: 4s; }
+        .particle-4 { background: #ffb700; left: 80%; animation-delay: 1s; }
+        .particle-5 { background: #00ff88; left: 30%; animation-delay: 3s; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff88, #00d4ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #00ff88;
+            text-shadow: 0 0 20px #00d4ff, 0 0 40px #ff006e, 0 0 60px #ffb700;
+            animation: gradient-shift 5s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% {
+                filter: hue-rotate(0deg);
+            }
+            50% {
+                filter: hue-rotate(20deg);
+            }
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(45deg, #00ff88, #00d4ff);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.7);
+            transform: translateY(-3px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #00ff88;
+            text-shadow: 0 0 20px #00d4ff, 0 0 40px #ff006e;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(25, 45, 85, 0.3);
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, #00ff88, #00d4ff) 1;
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: 0.6s;
+            z-index: -1;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            border-image: linear-gradient(135deg, #ff006e, #ffb700) 1;
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(45deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #00ff88;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+
+        .service-card p {
+            color: #a0a0a0;
+            line-height: 1.6;
+        }
+
+        /* Design Process Section */
+        .design-process {
+            padding: 100px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00d4ff, #ff006e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            color: #0a0e27;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #00ff88;
+            text-shadow: 0 0 8px #00d4ff;
+        }
+
+        .step p {
+            color: #a0a0a0;
+            font-size: 14px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.1));
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            border-color: rgba(255, 0, 110, 0.5);
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.2);
+        }
+
+        .feature-box h4 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 18px;
+            text-shadow: 0 0 10px #ff006e;
+        }
+
+        .feature-box p {
+            color: #a0a0a0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Email Section */
+        .email-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 212, 255, 0.05));
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 30px;
+            text-align: center;
+            margin: 60px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .email-section h2 {
+            font-size: 36px;
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px #00d4ff, 0 0 30px #ff006e;
+        }
+
+        .email-section p {
+            color: #a0a0a0;
+            font-size: 16px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative;
+            z-index: 1;
+            color: #a0a0a0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            nav ul {
+                gap: 20px;
+                font-size: 12px;
+            }
+
+            .services-grid,
+            .features-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .services, .design-process, .features {
+                padding: 60px 20px;
+            }
+
+            .email-section {
+                margin: 40px 20px;
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background -->
+    <div class="background-animation">
+        <div class="cube cube-1"></div>
+        <div class="cube cube-2"></div>
+        <div class="cube cube-3"></div>
+        <div class="cube cube-4"></div>
+        <div class="cube cube-5"></div>
+        <div class="particle particle-1"></div>
+        <div class="particle particle-2"></div>
+        <div class="particle particle-3"></div>
+        <div class="particle particle-4"></div>
+        <div class="particle particle-5"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">⚡ IMPULSE</div>
+        <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Creative Web & Digital Solutions</h1>
+            <p>Transform your vision into reality with world-class responsive web design, dynamic development, and cutting-edge digital marketing strategies that elevate your brand.</p>
+            <button class="cta-button">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Web Design & Development</h3>
+                <p>Static and dynamic websites built with cutting-edge responsive design principles. We create stunning digital experiences that convert visitors into customers.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Digital Marketing</h3>
+                <p>Comprehensive digital marketing combining SEO, PPC, social media marketing, creative advertisements, and content marketing strategies tailored to your goals.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>SEO Optimization</h3>
+                <p>Organic SEO marketing ensuring your website ranks first in search results for relevant keywords. We drive qualified traffic that converts to sales.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✉️</div>
+                <h3>Professional Email Solutions</h3>
+                <p>Custom email addresses at your company domain. Create personalized email for your team like info@yourcompany.com to establish professionalism.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Social Media Marketing</h3>
+                <p>Engaging social media campaigns that build your brand presence, increase followers, and create meaningful connections with your audience.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📝</div>
+                <h3>Content Marketing</h3>
+                <p>Strategic content creation and newsletters that tell your brand story, engage your audience, and drive business growth through valuable information.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Process Section -->
+    <section class="design-process" id="process">
+        <h2 class="section-title">Our Design Process</h2>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Consultation</h3>
+                <p>We start with understanding your vision and business goals through detailed consultation and brainstorming sessions.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Concept Discussion</h3>
+                <p>Our team explores multiple creative concepts and strategies aligned with your brand identity and market positioning.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Design Trials</h3>
+                <p>We create different design prototypes and iterations, gathering your feedback to refine the direction and approach.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Final Creation</h3>
+                <p>Our designers craft the final design that exceeds expectations, ensuring every detail aligns with your vision and goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <div class="features-grid">
+            <div class="feature-box">
+                <h4>✨ Responsive Design</h4>
+                <p>Websites that look perfect on all devices – desktop, tablet, and mobile. Seamless user experience every time.</p>
+            </div>
+            <div class="feature-box">
+                <h4>🚀 Performance Optimized</h4>
+                <p>Fast-loading sites that rank better on search engines. We optimize every element for speed and efficiency.</p>
+            </div>
+            <div class="feature-box">
+                <h4>💎 Professional Quality</h4>
+                <p>Premium designs that establish your business credibility. Show the world you're serious about your brand.</p>
+            </div>
+            <div class="feature-box">
+                <h4>💰 Affordable Pricing</h4>
+                <p>World-class solutions at prices that won't break your budget. Exceptional value for your investment.</p>
+            </div>
+            <div class="feature-box">
+                <h4>📈 Growth Focused</h4>
+                <p>Every design decision is made to drive conversions and business growth. We build sites that work.</p>
+            </div>
+            <div class="feature-box">
+                <h4>🎯 Custom Solutions</h4>
+                <p>Tailored services for your unique needs. We don't use templates – every project is custom-built.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Section -->
+    <div class="email-section" id="contact">
+        <h2>Professional Email for Your Team</h2>
+        <p>Establish credibility and professionalism with custom email addresses at your company domain. Create personalized email accounts like info@, support@, or sales@yourcompany.com to show you're ready for business.</p>
+        <button class="cta-button">Get Your Business Email</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Impulse Design. All rights reserved. | Transforming Ideas into Reality</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover animation to service cards
+        const cards = document.querySelectorAll('.service-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.animation = 'pulse 0.6s ease-in-out';
+            });
+        });
+
+        // Button click effect
+        const buttons = document.querySelectorAll('.cta-button');
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Thank you for your interest! Let\'s create something amazing together.');
+            });
+        });
+    </script>
+</body>
+</html>
